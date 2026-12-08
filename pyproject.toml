@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Package metadata and dependencies for the sycoattn package (pip install -e .).
+# Output:       None.
+# Pipeline:     Setup (environment and configuration). Makes src/sycoattn importable by every
+#               script, notebook and test.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

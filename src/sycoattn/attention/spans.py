@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Maps the labelled dialogue segments to token positions after the chat template
+#               is applied.
+# Output:       Span objects (in memory).
+# Pipeline:     Model runs (dialogues -> replies + attention shares). Used by
+#               inference/harness.py before attention is measured.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Map labelled dialogue segments to token positions after the chat template is applied."""
 
 from __future__ import annotations

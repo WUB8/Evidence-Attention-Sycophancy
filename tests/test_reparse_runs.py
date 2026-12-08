@@ -1,3 +1,11 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Tests for reparsing saved runs and recomputing flips.
+# Output:       None (pytest results).
+# Pipeline:     Tests (checks for the pipeline code). Checks the answer-reading stage.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 import importlib.util
 import json
 from pathlib import Path

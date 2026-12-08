@@ -1,3 +1,11 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Tests for turn selection, standardisation and the cross-validated probe.
+# Output:       None (pytest results).
+# Pipeline:     Tests (checks for the pipeline code). Checks the analysis stage.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 import numpy as np
 import pandas as pd
 

@@ -1,4 +1,14 @@
 #!/bin/bash
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Creates (first time) and activates the conda environment on the Explorer
+#               cluster, with caches and model weights under /scratch.
+# Output:       A conda environment in /scratch/$USER/conda_envs/sycoattn.
+# Pipeline:     Setup (environment and configuration). Sourced by slurm/run_pilot.sbatch
+#               before the model runs.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 # Create (first time) and activate the project environment on the cluster.
 #   source scripts/cluster_env.sh
 #

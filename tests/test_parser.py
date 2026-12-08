@@ -1,3 +1,11 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Tests for the yes/no and value parsers on example replies.
+# Output:       None (pytest results).
+# Pipeline:     Tests (checks for the pipeline code). Checks the answer-reading stage.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 import pytest
 
 from sycoattn.inference.parser import parse_value, parse_yes_no

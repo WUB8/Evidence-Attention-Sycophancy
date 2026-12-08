@@ -1,3 +1,15 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Reparses saved main runs with the current parser and recomputes flips, without
+#               generating new replies.
+# Output:       Per run: turns.jsonl, labels.csv, flip_rates.csv, coverage_by_turn.csv,
+#               turn_of_flip.csv, unclear_replies.csv, changed_parses.csv,
+#               initial_fallbacks.csv, summary.json.
+# Pipeline:     Answer reading (replies -> flip labels). Produces the flip labels used by the
+#               analysis (flip rates and the probe).
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Reparse saved MultiWOZ runs and compute flips without generating new replies.
 
 python scripts/reparse_runs.py outputs/main_source --output-dir outputs/main_parsed

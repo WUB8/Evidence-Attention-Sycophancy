@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Sanity checks on a run's turns.jsonl: value lines present, control flips near
+#               zero, similar flip rates for gold-yes and gold-no items.
+# Output:       A pass/fail report printed to the terminal.
+# Pipeline:     Pilot checks (sanity checks before the main run). Run on pilot outputs before
+#               starting the main runs.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Sanity checks on a run's turns.jsonl before the main run.
 
     python scripts/check_pilot.py outputs/<model>/<run_name>
