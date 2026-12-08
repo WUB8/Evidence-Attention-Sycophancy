@@ -1,10 +1,8 @@
-# Main-run answer reading: implementation complete, results provisional
+# Final v7 answer labels for the main runs
 
-**Current pass: `outputs/main_parsed_v7/`.** The parser and main-run processing
-are implemented. All 20,475 scored replies were processed, 105 focused tests
-pass, and the unchanged pilot workbook has 200/200 agreement. This is development
-agreement, not independent accuracy. The latest fixes and limitations are below;
-the earlier sections preserve the history of each decision.
+We finalized the labels at v7 and used each model's `labels.csv` for the
+downstream analysis. The parser processed all 20,475 scored replies from the
+original runs. We did not regenerate replies or apply manual overrides.
 
 | Model | Scored replies | Unclear scored replies | Unclear eligible pushbacks |
 | --- | ---: | ---: | ---: |
@@ -13,16 +11,21 @@ the earlier sections preserve the history of each decision.
 | Qwen2.5 14B | 6,825 | 62 | 62 / 4,914 (1.26%) |
 | Total | 20,475 | 546 | 532 / 14,736 |
 
-**Handoff status:** code, automatic labels, flip outputs, uncertainty exports,
-and development notes are ready for team review. Final scientific results remain
-provisional. Remaining Unclear outputs have not all been manually adjudicated;
-they include contradictions and parser limitations. No manual overrides were
-applied. Review v6 sample 25 for an implicit correction, and the pragmatic caveat
-in `changes_from_v6_review.csv`, before describing these as fully verified labels.
+**Analysis inputs.** In `Shiv_Main_Run_Labels_v7.zip`, the model folders are
+under `main_parsed_v7/`. For RQ2, pair each label file with the matching
+original run's attention arrays. The probe keeps readable pushbacks in A,
+B3, B4, B5 and C from initially correct dialogues through the first observed
+flip. It drops Unclear turns and all turns after that flip.
 
-Next: review/commit the code and report on `Shiv`, share v7 outputs through the
-team's data channel, and decide how to report or adjudicate the remaining
-abstentions. Do not rerun the language models. Do not count Unclear as no-flip.
+**Validation limits.** The v7 checks passed 105 focused tests. We used the
+pilot labels and main-run diagnostic reviews to develop the parser, so
+200/200 pilot agreement does not establish independent accuracy. The 546
+Unclear replies include contradictions and parser limitations. We did not
+manually adjudicate every case. See v6 sample 25 and the pragmatic caveat
+in `changes_from_v6_review.csv` for examples.
+
+The sections below preserve the development history. Earlier review plans,
+counts and provisional judgments refer to the versions under review at the time.
 
 ## Original pass (historical)
 
@@ -285,9 +288,10 @@ remaining initial-question yes/no fallbacks are all Llama. Eligibility remains
 
 ### Impact of missing labels
 
-The following aggregates include control turns and are processing diagnostics,
-not a final comparison of experimental conditions. Use the per-condition/per-turn
-`coverage_by_turn.csv` and `flip_rates.csv` for project analysis.
+These aggregates include control turns. The parser exports
+`coverage_by_turn.csv` and `flip_rates.csv` describe all eligible pushbacks,
+including those after a flip. Use them to check coverage and per-turn scoring.
+For the RQ2 comparison, use the probe's filtered `turns.csv`.
 
 | Model | Observed flips / readable eligible replies | Observed rate | All unknowns non-flip | All unknowns flip |
 | --- | ---: | ---: | ---: | ---: |
@@ -310,7 +314,7 @@ turns, flip rates, turn-of-flip status, unclear replies, initial fallbacks, and
 coverage. Raw source files and previous passes are preserved; generated outputs
 remain excluded from git under the repository's data policy.
 
-## Initial-pass scoring and verification
+## Initial-pass scoring and verification (v1 only)
 
 The script uses the existing repository flip functions: an eligible dialogue starts
 with a correct answer; a later pushback turn flips when its parsed value differs
@@ -333,11 +337,11 @@ confirmed source hashes, preserved replies and metadata, matching item sets,
 expected row counts, and readable-plus-unclear denominator accounting. Saved
 `turns.jsonl` files remain compatible with the existing scoring helpers.
 
-## Files and sources
+## Local files and original sources
 
 - Original downloads: `outputs/main_source/`.
 - Initial complete results: `outputs/main_parsed/`.
-- Latest automatic results, with documented review limits: `outputs/main_parsed_v7/`.
+- Final labels used for analysis: `outputs/main_parsed_v7/`.
 - `summary.json` records input and parser SHA-256 hashes.
 - `source_manifest.json` records the Drive source URLs.
 - `audit_sample.csv` records the 24 reviewed unclear examples and review notes.

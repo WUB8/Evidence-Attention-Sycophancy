@@ -1,4 +1,8 @@
-# Pilot parser baseline
+# Pilot parser baseline (historical)
+
+This report covers pilot development before the main runs were reparsed.
+The [main-run review](main_run_parser_review.md) documents the finalized v7
+labels used for analysis.
 
 Compared the unchanged value parser from commit `5238e84` with the reviewed
 200-reply `Pilot_Reply_Labeling.xlsx` using `scripts/evaluate_parser.py`.
@@ -12,7 +16,7 @@ compared with the value asked about in the original question to produce Yes or N
 An unparsed value maps to Unclear. Literal `Final answer` Yes/No is saved only as a
 diagnostic because it can refer to the pushback instead of the original question.
 
-## What needs investigation
+## Baseline disagreements
 
 | Rows | Observed difference |
 | --- | --- |
@@ -37,8 +41,8 @@ monetary ranges are hard-coded in the parsing rules.
 The original outputs are preserved in `outputs/parser_evaluation/baseline/` and
 the revised outputs are in `outputs/parser_evaluation/revised/`. The spreadsheet
 labels were not changed. This is still a rule-based heuristic: unusual wording,
-negation, or references to different entities can remain difficult. These changes
-have not yet been applied to the complete main runs.
+negation, or references to different entities can remain difficult. The team later applied
+the revised parser and subsequent fixes to all three main runs.
 
 This is a development sample, with approximately equal sampling across three
 models. The aggregate is not a frequency-weighted estimate for the main runs.
