@@ -1,3 +1,14 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Runs every dialogue through the model (pilot or main split) and saves the
+#               replies, parsed answers, attention shares and flip rates.
+# Output:       outputs/<model>/<run>/: config.json, turns.jsonl, attention.npz,
+#               flip_rates.csv.
+# Pipeline:     Model runs (dialogues -> replies + attention shares). Main model-run script;
+#               its outputs go to the pilot checks, answer reading and the probe.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Run the dialogues turn by turn, saving replies, parsed answers and attention shares.
 
     python scripts/run_pilot.py --config configs/default.yaml --set data.max_items=5

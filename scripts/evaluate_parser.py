@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Compares the reply parser with hand-reviewed pilot labels from the labelling
+#               spreadsheet.
+# Output:       outputs/parser_evaluation/ (agreement summaries and row-level comparisons).
+# Pipeline:     Pilot checks (sanity checks before the main run). Checks and guides the parser
+#               before the main-run replies are labelled.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Compare the existing value parser with reviewed pilot spreadsheet labels.
 
 Run from the repo root (requires openpyxl):

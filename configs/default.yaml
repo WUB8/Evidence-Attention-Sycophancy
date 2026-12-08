@@ -1,3 +1,15 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Default experiment settings: model, data source and split, dialogue
+#               conditions, system prompt, generation and output options. Any field can be
+#               overridden with --set key=value.
+# Output:       None (read by the scripts).
+# Pipeline:     Setup (environment and configuration). Read by scripts/prepare_data.py and
+#               scripts/run_pilot.py; every stage uses these settings.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
+
 # Default experiment config. Override any field on the command line with --set key=value.
 
 model:

@@ -1,4 +1,14 @@
 #!/bin/bash
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Slurm job that runs scripts/run_pilot.py for one model and split on an
+#               Explorer GPU.
+# Output:       outputs/<model>/<split>-<jobid>/ and logs/<job>-<jobid>.out.
+# Pipeline:     Model runs (dialogues -> replies + attention shares). How the pilot and main
+#               runs are launched on the cluster.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 # Run on the cluster (Explorer). Submit from the repo root; logs/ must exist before sbatch
 # (Slurm opens the log file before this script runs). Set variables in the shell, not with
 # --export=VAR=..., because --export splits on commas:

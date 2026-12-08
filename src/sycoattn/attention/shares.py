@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Takes the last prompt token's attention in every layer and head, removes
+#               attention sinks and sums the attention on each span group.
+# Output:       Arrays [layers, heads] per span group (in memory), saved to attention.npz.
+# Pipeline:     Model runs (dialogues -> replies + attention shares). Called by
+#               inference/harness.py at every turn; its output feeds the probe.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Per-turn attention shares by span (proposal §7).
 
 We take the attention row of the last prompt token (the position that produces the

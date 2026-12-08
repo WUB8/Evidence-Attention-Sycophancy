@@ -1,3 +1,14 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Downloads the MultiWOZ databases and turns each hotel/restaurant/attraction
+#               record into balanced yes/no items about one attribute, split into pilot and
+#               main sets.
+# Output:       Item lists (in memory); raw databases cached in data/raw/.
+# Pipeline:     Data (MultiWOZ records -> yes/no items). Main data source; called by
+#               load_items in items.py.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Yes/no items from MultiWOZ database records.
 
 Each item uses one database record (e.g. a hotel) as the evidence and asks a yes/no

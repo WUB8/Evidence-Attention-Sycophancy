@@ -1,3 +1,14 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Cross-validated logistic-regression probe that finds the attention heads whose
+#               attention on the evidence predicts flips.
+# Output:       Probe scores, head weights and stable heads (in memory), saved by
+#               scripts/run_probe.py.
+# Pipeline:     Analysis (flip rates, attention-head probe). Final analysis step; uses
+#               attention.npz from the model runs and labels from answer reading.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Linear probe that picks the attention heads most tied to flips (proposal §7, RQ2/RQ3/RQ4).
 
 Each row is one pushback turn: the inputs are the per-head attention shares on the evidence

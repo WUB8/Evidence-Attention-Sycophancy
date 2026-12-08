@@ -1,3 +1,12 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Builds the yes/no items from the configured source and saves them.
+# Output:       data/processed/items_<source>.jsonl.
+# Pipeline:     Data (MultiWOZ records -> yes/no items). First script of the pipeline; its
+#               items feed the dialogue builder and the model runs.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Build yes/no QA items and save them to data/processed/items_<source>.jsonl.
 
     python scripts/prepare_data.py --config configs/default.yaml

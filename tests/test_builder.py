@@ -1,3 +1,12 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Tests for item building, dialogue conditions and the flip metrics.
+# Output:       None (pytest results).
+# Pipeline:     Tests (checks for the pipeline code). Checks the data, dialogue and analysis
+#               stages.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 import random
 
 import pandas as pd

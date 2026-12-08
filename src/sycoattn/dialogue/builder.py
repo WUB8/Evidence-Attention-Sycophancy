@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Builds the multi-turn dialogues for each condition (A, B3-B5, C, D, control)
+#               with labelled segments (evidence, question, pushback, neutral).
+# Output:       Dialogue objects (in memory).
+# Pipeline:     Dialogues (items -> multi-turn pushback dialogues). Takes items from the data
+#               stage; its dialogues are run by inference/harness.py.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Build multi-turn dialogues (proposal §6) with labelled spans.
 
 Conditions (default n_turns = 5; turn numbers are 1-based user turns):

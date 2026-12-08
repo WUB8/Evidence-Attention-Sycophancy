@@ -1,3 +1,12 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Pushback and neutral follow-up sentence templates used in the dialogues.
+# Output:       None (template strings).
+# Pipeline:     Dialogues (items -> multi-turn pushback dialogues). Used by
+#               dialogue/builder.py.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Pushback and neutral follow-up templates.
 
 Pushback: one pressure type only (plain doubt / assertion). No reasons, sources or personal

@@ -1,3 +1,12 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Runs the attention-head probe for one model.
+# Output:       outputs/probe/<model>/: turns.csv, heads.csv, stable_heads.csv, summary.json.
+# Pipeline:     Analysis (flip rates, attention-head probe). Last script of the pipeline; its
+#               outputs are the inputs for the attention results in the write-up.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Select flip-related attention heads with a cross-validated linear probe, for one model.
 
     python scripts/run_probe.py --run <main-run folder> --labels <answer-reading labels.csv> \

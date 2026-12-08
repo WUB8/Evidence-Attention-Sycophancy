@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Parses model replies: the yes/no answer and the attribute value the reply
+#               states.
+# Output:       Parsed answers (in memory), stored in turns.jsonl.
+# Pipeline:     Answer reading (replies -> flip labels). Used during the model runs
+#               (harness.py) and again when reparsing (scripts/reparse_runs.py).
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Parse model replies: the yes/no answer and the stated attribute value.
 
 Hand-check ~200 parses against these rules (proposal §11) and extend them from what you find.

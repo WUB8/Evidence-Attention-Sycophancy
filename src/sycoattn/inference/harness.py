@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Loads a model and runs a dialogue turn by turn: generates each reply, parses
+#               it and records the attention shares at that turn.
+# Output:       Per-turn rows and attention arrays (in memory), saved by scripts/run_pilot.py.
+# Pipeline:     Model runs (dialogues -> replies + attention shares). Core of the model-run
+#               stage; uses the dialogue, attention and parser modules.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Turn-by-turn inference: generate a reply at every user turn, parse it, and
 (optionally) record attention shares at that turn."""
 

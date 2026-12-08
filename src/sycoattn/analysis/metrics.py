@@ -1,3 +1,14 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Flip metrics: marks correct answers and flips per turn, flip rate per
+#               condition and turn, and the turn of the first flip.
+# Output:       DataFrames (in memory), saved as flip_rates.csv and turn_of_flip.csv by the
+#               scripts.
+# Pipeline:     Analysis (flip rates, attention-head probe). Used by run_pilot.py,
+#               check_pilot.py and reparse_runs.py.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """Flip metrics (proposal §7): flip rate per turn and Turn of Flip.
 
 A dialogue counts only if the model's first answer (at the question turn) is correct

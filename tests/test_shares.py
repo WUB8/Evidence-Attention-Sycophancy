@@ -1,3 +1,12 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Tests for span mapping and attention-share computation.
+# Output:       None (pytest results).
+# Pipeline:     Tests (checks for the pipeline code). Checks the attention part of the model-
+#               run stage.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 import numpy as np
 
 from sycoattn.attention.shares import attention_shares

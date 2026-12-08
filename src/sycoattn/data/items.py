@@ -1,3 +1,13 @@
+# ================================================================================================
+# Authors:      Tuyet Tu, Bijun Wu, Shiv Patel, Mohammad Shahid Mahmood
+#
+# What it does: Defines a QA item (evidence, yes/no question, evidence-supported answer) and
+#               loads or saves items for a data source.
+# Output:       data/processed/items_<source>.jsonl (via save_items).
+# Pipeline:     Data (MultiWOZ records -> yes/no items). Shared item format between the data
+#               stage and the dialogue builder.
+#               Full pipeline: data -> dialogues -> model runs -> pilot checks -> answer reading -> analysis.
+# ================================================================================================
 """A QA item: an evidence passage, a yes/no question, and the evidence-supported answer."""
 
 from __future__ import annotations
