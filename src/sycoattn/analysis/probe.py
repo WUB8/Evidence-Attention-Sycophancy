@@ -1,4 +1,4 @@
-"""Linear probe that picks the attention heads most tied to flips (proposal §7, RQ2/RQ3/RQ5).
+"""Linear probe that picks the attention heads most tied to flips (proposal §7, RQ2/RQ3/RQ4).
 
 Each row is one pushback turn: the inputs are the per-head attention shares on the evidence
 (saved during the main run), the target is the flip label from answer reading. A logistic
@@ -115,7 +115,7 @@ def cross_validated_probe(X: np.ndarray, rows: pd.DataFrame, top_k: int = 20, C:
                       # each group scored in its own direction: lower heads drop on flips
                       "lower_heads": len(lower), "lower_auc": _auc(y[te], -Z[te][:, lower].mean(1)) if len(lower) else float("nan"),
                       "higher_heads": len(higher), "higher_auc": _auc(y[te], Z[te][:, higher].mean(1)) if len(higher) else float("nan"),
-                      # reference for RQ5: the average over every head (low attention -> flip)
+                      # reference for RQ4: the average over every head (low attention -> flip)
                       "all_heads_auc": _auc(y[te], -Z[te].mean(1))})
     return turns, pd.concat(heads, ignore_index=True), folds
 
