@@ -83,7 +83,6 @@ span, flip rates) is computed later from the saved files, so a run only has to p
 
 Do **not**: use `--no-attention`; set `data.max_items` (the main run needs all items); change
 `data.seed` or the templates between models (all models must see the same dialogues).
-Masking (RQ4) is a separate run on condition A and is not part of this step.
 
 ## Running on Explorer
 

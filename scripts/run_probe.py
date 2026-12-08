@@ -6,7 +6,7 @@
 <main-run folder> holds config.json and attention.npz from scripts/run_pilot.py (main split);
 labels.csv is the answer-reading output for the same run. Writes to --out:
   turns.csv      one row per used pushback turn: fold, flip, held-out probe score, mean share
-                 over the "lower" heads, the "higher" heads and all heads (inputs for RQ2, RQ3, RQ5)
+                 over the "lower" heads, the "higher" heads and all heads (inputs for RQ2, RQ3, RQ4)
   heads.csv      per fold and head: coefficient, training difference, selected group
   stable_heads.csv  heads selected in at least 3 of 5 folds, with their group
   summary.json   settings, sizes, held-out AUC per fold
