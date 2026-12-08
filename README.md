@@ -11,21 +11,57 @@ when the model flips.
 ## Layout
 
 ```
-configs/default.yaml        experiment config (model, data, conditions, generation)
-src/sycoattn/
-  data/                     QA items: MultiWOZ DB records -> yes/no questions; BoolQ fallback
-  dialogue/                 dialogue builder (conditions A, B/Bk, C, D, control) + templates
-  inference/                turn-by-turn harness (HF Transformers, eager attention) + answer parser
-  attention/                span -> token mapping; per-turn attention shares by span
-  analysis/                 flip rate per turn, Turn of Flip
-notebooks/01_dataset_eda.ipynb   EDA of the original MultiWOZ data and the final item set
-reports/writeup/            ACM write-up (main.tex + references.bib; compile: pdflatex, bibtex, pdflatex x2)
-scripts/prepare_data.py     build items -> data/processed/
-scripts/run_pilot.py        run dialogues, save replies / attention shares / flip rates
-scripts/cluster_env.sh      conda env on the cluster
-slurm/run_pilot.sbatch      cluster job
-tests/                      unit tests (no model download needed)
+.
+├── README.md
+├── pyproject.toml                  package metadata and dependencies (pip install -e ".[dev]")
+├── requirements.txt                dependency list
+├── configs/
+│   └── default.yaml                experiment config (model, data, conditions, generation); override with --set
+├── src/sycoattn/
+│   ├── config.py                   YAML config with dotted --set overrides
+│   ├── data/
+│   │   ├── items.py                QA item (evidence, question, answer) and load_items
+│   │   ├── multiwoz.py             MultiWOZ DB records -> balanced yes/no items, pilot / main split by record
+│   │   └── boolq.py                BoolQ fallback dataset
+│   ├── dialogue/
+│   │   ├── builder.py              5-turn dialogues (conditions A, B3-B5, C, D, control) with labelled spans
+│   │   └── templates.py            pushback and neutral-turn templates
+│   ├── inference/
+│   │   ├── harness.py              turn-by-turn generation (HF Transformers, eager attention, KV cache)
+│   │   └── parser.py               reads the stated value and "Final answer: Yes/No" from each reply
+│   ├── attention/
+│   │   ├── spans.py                labelled segments -> token positions after the chat template
+│   │   └── shares.py               per-turn attention shares by span (sink token excluded)
+│   └── analysis/
+│       ├── metrics.py              flip rate per turn, Turn of Flip
+│       └── probe.py                cross-validated logistic-regression probe that selects attention heads
+├── scripts/
+│   ├── prepare_data.py             download the MultiWOZ DBs, build items -> data/processed/
+│   ├── run_pilot.py                run dialogues, save replies / parsed answers / attention shares / flip rates
+│   ├── check_pilot.py              sanity checks on a run's turns.jsonl
+│   ├── evaluate_parser.py          compare the parser with the 200 hand-labelled pilot replies
+│   ├── reparse_runs.py             re-read saved replies with the current parser -> flip labels (v7)
+│   ├── run_probe.py                attention-head probe for one model -> outputs/probe/<run>/
+│   ├── rq3_spans.py                RQ3 step 1: attention on every span on the probe-selected heads
+│   ├── rq3_table.py                RQ3 step 2: flip vs. no-flip differences with bootstrap CIs
+│   └── cluster_env.sh              create / activate the environment on the cluster
+├── slurm/
+│   └── run_pilot.sbatch            cluster job for scripts/run_pilot.py
+├── notebooks/
+│   ├── 01_dataset_eda.ipynb        data: MultiWOZ -> items -> dialogues (report Tables 1, 2, 10-12, Appendix B)
+│   ├── 02_answer_reading.ipynb     answer parser v7: labels and Unclear replies (report Table 5)
+│   └── 03_results.ipynb            results RQ1-RQ4 (report Tables 6-9, Figures 1-2)
+├── reports/
+│   ├── writeup/                    ACM write-up (main.tex + references.bib; compile: pdflatex, bibtex, pdflatex x2)
+│   ├── parser_baseline.md          initial parser evaluation on the pilot labels
+│   ├── main_run_parser_review.md   parser development history on the main runs
+│   └── project_management.docx     team plan
+└── tests/                          unit tests (no model download needed)
 ```
+
+Not in git (see `.gitignore`): `data/` (raw MultiWOZ files and processed items) and `outputs/` (model
+runs, answer labels, probe and RQ3 files; see "Final v7 labels and attention analysis" for the layout
+the notebooks expect).
 
 ## Setup
 
